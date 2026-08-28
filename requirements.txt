@@ -1,0 +1,17 @@
+# ProjetoSIC-25-26 - Dependencies
+# IoT ad-hoc network over Bluetooth BLE
+
+# BLE communication (SimpleBLE)
+simplepyble>=0.6.0
+
+# Cryptography for certificates and encryption
+cryptography>=41.0.0
+pyOpenSSL>=23.2.0
+
+# D-Bus communication for BlueZ (GATT server)
+# Note: Requires system packages: libdbus-1-dev libglib2.0-dev libgirepository-2.0-dev libcairo2-dev
+dbus-python>=1.2.0
+PyGObject>=3.40.0
+
+# Development dependencies
+pytest>=7.0.0

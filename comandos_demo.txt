@@ -1,0 +1,38 @@
+# Comandos para Demo - Projeto SIC 25/26
+# ========================================
+
+# 0. Criar e ativar ambiente virtual (uma vez)
+python3 -m venv venv
+source venv/bin/activate
+
+# 1. Instalar dependências (uma vez, com venv ativo)
+pip install -r requirements.txt
+
+# 2. Inicializar CA (uma vez)
+python3 support/ca_tool.py init-ca --out-dir support/ca
+
+# 3. Gerar NIDs (guarda em ficheiros .txt)
+python3 support/gen_nid.py
+
+# 4. Emitir certificado do Sink (usar NID do sink_nid.txt)
+python3 support/ca_tool.py issue --nid $(cat sink_nid.txt) --sink --prefix sink --out-dir support/ca
+
+# 5. Emitir certificado do Node 1 (usar NID do node1_nid.txt)
+python3 support/ca_tool.py issue --nid $(cat node1_nid.txt) --prefix node1 --out-dir support/ca
+
+# ========================================
+# EXECUÇÃO
+# ========================================
+
+# Terminal 1 - Sink (hci0)
+python3 sync/main.py --adapter hci0 \
+  --cert support/ca/sink_cert.pem \
+  --key support/ca/sink_key.pem \
+  --ca-cert support/ca/ca_cert.pem
+
+# Terminal 2 - Node 1 (hci1)
+python3 node/main.py --adapter hci1 \
+  --cert support/ca/node1_cert.pem \
+  --key support/ca/node1_key.pem \
+  --ca-cert support/ca/ca_cert.pem \
+  --sink-cert support/ca/sink_cert.pem
